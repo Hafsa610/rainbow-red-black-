@@ -1,0 +1,215 @@
+:root {
+  --red: #d40000;
+  --black: #0a0a0a;
+  --white: #ffffff;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--black);
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.4;
+}
+.site-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1rem 2rem;
+  background: linear-gradient(90deg, var(--red), #a30000);
+  color: var(--white);
+}
+.site-header h1{ margin:0; font-size:1.25rem; letter-spacing:1px }
+.site-header nav a{ color:var(--white); text-decoration:none; margin-left:1rem; font-weight:600 }
+.hero{
+  padding:6rem 2rem;
+  text-align:center;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 8px);
+}
+.hero h2{ font-size:2.5rem; margin:0 0 .5rem; color:var(--red) }
+.btn{
+  display:inline-block;
+  margin-top:1rem;
+  padding:.75rem 1.25rem;
+  background:var(--red);
+  color:var(--white);
+  text-decoration:none;
+  border-radius:6px;
+  font-weight:700;
+  box-shadow:0 4px 12px rgba(0,0,0,0.5);
+}
+.card{ background:#111; padding:1.5rem; margin:1rem; border-radius:8px; border:1px solid rgba(255,255,255,0.03) }
+.grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; padding:1rem }
+/* Footer styles */
+.site-footer{
+  background: linear-gradient(180deg, #060606 0%, #000 100%);
+  color: rgba(255,255,255,0.95);
+  padding: 2rem 1rem 1rem;
+  border-top: 1px solid rgba(255,255,255,0.03);
+}
+.footer-inner{
+  max-width:1100px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns: 1fr 1fr 280px;
+  gap:1.25rem;
+  align-items:start;
+  padding:0 1rem;
+}
+.footer-brand h2{ margin:0; color:var(--red); font-size:1.25rem }
+.footer-brand .tagline{ margin:.35rem 0 0; color:rgba(255,255,255,0.7); font-size:.95rem }
+.footer-nav{ display:flex; flex-direction:column; gap:.5rem }
+.footer-nav a{ color:rgba(255,255,255,0.9); text-decoration:none; font-weight:600 }
+.footer-nav a:hover, .footer-nav a:focus{ color:var(--red); outline: none }
+.footer-newsletter{ display:flex; flex-direction:column; gap:.75rem; align-items:flex-end }
+.newsletter-form{ display:flex; gap:.5rem; width:100%; max-width:360px }
+.newsletter-form input[type="email"]{
+  flex:1;
+  padding:.6rem .75rem;
+  border-radius:6px;
+  border:1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  color:var(--white);
+}
+.newsletter-form input::placeholder{ color:rgba(255,255,255,0.45) }
+.btn-ghost{ background:transparent; border:1px solid rgba(255,255,255,0.12); color:var(--white); padding:.55rem .85rem; border-radius:6px }
+.btn-ghost:hover, .btn-ghost:focus{ background:rgba(255,255,255,0.03); border-color:var(--red); color:var(--red); outline:none }
+.footer-social{ display:flex; gap:.6rem; align-items:center }
+.social-link{ display:inline-flex; width:36px; height:36px; align-items:center; justify-content:center; border-radius:6px; color:var(--white); text-decoration:none }
+.social-link svg{ display:block }
+.footer-bottom{ margin-top:1rem; text-align:center; color:rgba(255,255,255,0.6); padding-top:1rem; border-top:1px solid rgba(255,255,255,0.02) }
+
+/* Accessibility helper */
+.visually-hidden{ position:absolute!important; height:1px; width:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap }
+
+@media (max-width:900px){
+  .footer-inner{ grid-template-columns: 1fr; align-items:stretch }
+  .footer-newsletter{ align-items:stretch }
+  .newsletter-form{ max-width:100% }
+  .footer-nav{ flex-direction:row; gap:1rem }
+}
+
+/* Skip link */
+.skip-link{
+  position:fixed;left:1rem;top:1rem;background:var(--red);color:var(--white);padding:.4rem .6rem;border-radius:4px;z-index:999;transform:translateY(-120%);transition:transform .18s ease-in-out}
+.skip-link:focus{transform:translateY(0);outline:none}
+
+/* Back to top */
+.back-to-top{ position:fixed; right:1rem; bottom:1rem; width:44px; height:44px; border-radius:8px; background:var(--red); color:var(--white); border:none; display:inline-flex; align-items:center; justify-content:center; font-size:1.1rem; box-shadow:0 6px 18px rgba(0,0,0,0.5); opacity:0; transform:translateY(8px); transition:opacity .22s ease, transform .22s ease; z-index:999 }
+.back-to-top.visible{ opacity:1; transform:none }
+
+/* Contact form */
+.contact-form{ display:flex; flex-direction:column; gap:.5rem; max-width:680px }
+.contact-form label{ font-size:.9rem }
+.contact-form input, .contact-form textarea{ padding:.6rem .75rem; border-radius:6px; border:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.02); color:var(--white) }
+
+/* subtle animations and focus handling */
+.card{ transition:transform .22s cubic-bezier(.2,.9,.3,1), box-shadow .22s }
+.card:hover{ transform:translateY(-6px); box-shadow:0 12px 30px rgba(0,0,0,0.6) }
+.btn, .btn-ghost{ transition:transform .12s ease, box-shadow .12s ease }
+.btn:active, .btn-ghost:active{ transform:translateY(1px) }
+
+/* focus visible only when keyboard navigating */
+:root { --focus-ring: 3px }
+.user-is-tabbing button:focus, .user-is-tabbing a:focus, .user-is-tabbing input:focus, .user-is-tabbing textarea:focus{ outline: 3px solid rgba(212,0,0,0.2); outline-offset:3px }
+
+@media (max-width:600px){
+  .hero{ padding:3rem 1rem }
+  .hero h2{ font-size:1.6rem }
+  .site-header{ padding:.75rem 1rem }
+}
+
+/* Rainbow accents */
+@keyframes rainbowShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.rainbow-text{
+  background: linear-gradient(90deg, #ff0044, #ff8c00, #ffd400, #22c55e, #2563eb, #7c3aed, #d946ef);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbowShift 6s linear infinite;
+  font-weight:700;
+}
+
+/* Thin animated rainbow stripe under header */
+.site-header{ position:relative }
+.site-header::after{
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:-4px;
+  height:4px;
+  background: linear-gradient(90deg, #ff0044, #ff8c00, #ffd400, #22c55e, #2563eb, #7c3aed, #d946ef);
+  background-size: 200% 100%;
+  animation: rainbowShift 4s linear infinite;
+  opacity:0.9;
+}
+
+/* Hero rainbow overlay */
+.hero{ position:relative; overflow:visible }
+.hero::before{
+  content:"";
+  position:absolute; inset:0; pointer-events:none;
+  background: linear-gradient(120deg, rgba(255,0,68,0.06), rgba(255,140,0,0.04), rgba(37,99,235,0.04));
+  mix-blend-mode: screen;
+  opacity:0.9;
+  z-index:0;
+}
+.hero > *{ position:relative; z-index:1 }
+
+/* Rainbow border glow for cards */
+.card{ position:relative }
+.card::before{
+  content:""; position:absolute; inset:-2px; z-index:-1; border-radius:10px; background:linear-gradient(90deg,#ff0044,#ff8c00,#ffd400,#22c55e,#2563eb,#7c3aed); filter: blur(8px); opacity:0.06; transition:opacity .25s }
+.card:hover::before{ opacity:0.14 }
+
+/* Nav link rainbow underline */
+.site-header nav a{ position:relative }
+.site-header nav a::after{ content:""; position:absolute; left:0; right:0; bottom:-6px; height:3px; border-radius:3px; background:linear-gradient(90deg,#ff0044,#ff8c00,#ffd400,#22c55e,#2563eb,#7c3aed); background-size:200% 100%; transform-origin:left; opacity:0.95; transition:transform .28s ease, opacity .2s }
+.site-header nav a:hover::after, .site-header nav a:focus::after{ transform:scaleX(1); opacity:1 }
+.site-header nav a::after{ transform:scaleX(0.02) }
+
+/* Rainbow button variant */
+.btn-rainbow{ background-image: linear-gradient(90deg,#ffd400 0%, #22c55e 40%, #2563eb 60%); background-size:200% 100%; color:var(--black); font-weight:800; }
+.btn-rainbow:hover{ background-position:100% 0 }
+
+/* Toggle button in header */
+.rainbow-toggle{ margin-left:1rem; background:transparent; border:none; font-size:1.05rem; cursor:pointer; padding:.45rem .6rem; border-radius:8px; color:var(--white) }
+.rainbow-toggle:focus{ outline: 2px solid rgba(255,255,255,0.08); outline-offset:3px }
+
+/* More subtle social hover when rainbow disabled */
+.no-rainbow .social-link:hover{ background:rgba(255,255,255,0.06); color:var(--white) }
+
+/* Respect reduced motion: stop animations */
+@media (prefers-reduced-motion: reduce){
+  .rainbow-text, .site-header::after, .hero::before, .btn-rainbow, .rainbowShift { animation: none !important }
+  .card::before{ transition:none }
+}
+
+/* Toggle-off override: make site revert gracefully */
+.no-rainbow .rainbow-text{ background:none; -webkit-background-clip: initial; background-clip: initial; color:var(--red); animation:none }
+.no-rainbow .site-header::after{ display:none }
+.no-rainbow .hero::before{ display:none }
+.no-rainbow .card::before{ display:none }
+.no-rainbow .btn-rainbow{ background:var(--red); color:var(--white); background-image:none }
+
+
+/* Button focus gets a rainbow ring when keyboard navigating */
+.user-is-tabbing .btn:focus, .user-is-tabbing .btn-ghost:focus{ box-shadow: 0 0 0 4px rgba(0,0,0,0.6), 0 0 0 6px linear-gradient(90deg, rgba(255,0,68,0.12), rgba(121,75,255,0.12)); outline:none }
+
+/* Make the primary button show a soft rainbow glow on hover */
+.btn:hover{ box-shadow: 0 10px 30px rgba(0,0,0,0.6), 0 0 18px rgba(212,0,0,0.06); transform: translateY(-1px) }
+.btn.rainbow-outline{ position:relative }
+.btn.rainbow-outline::after{
+  content:""; position:absolute; inset:-3px; border-radius:8px; background:linear-gradient(90deg,#ff0044,#ff8c00,#ffd400,#22c55e,#2563eb,#7c3aed,#d946ef); z-index:-1; filter: blur(6px); opacity:0.07; transition:opacity .25s }
+.btn.rainbow-outline:hover::after{ opacity:0.16 }
+
+/* Slight rainbow tint for social links on hover */
+.social-link:hover{ color:var(--black); background: linear-gradient(90deg, #ff0044, #ff8c00, #ffd400, #22c55e, #2563eb, #7c3aed); }
+
